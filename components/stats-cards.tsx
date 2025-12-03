@@ -82,7 +82,7 @@ export function StatsCards() {
         </CardHeader>
         <CardContent>
           <div className="text-3xl font-bold text-blue-700">{stats.inProgress}</div>
-          <p className="text-xs text-blue-600 mt-1">Currently being repaired</p>
+          <p className="text-xs text-blue-600 mt-1">Currently being completed</p>
         </CardContent>
       </Card>
 
@@ -108,7 +108,7 @@ export function StatsCards() {
 
       <Card className="shadow-lg border-0 bg-gradient-to-br from-gray-50 to-gray-100">
         <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-sm font-medium text-gray-900">Delivered</CardTitle>
+          <CardTitle className="text-sm font-medium text-gray-900">Out</CardTitle>
           <div className="w-10 h-10 bg-gray-500 rounded-lg flex items-center justify-center shadow-md">
             <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path

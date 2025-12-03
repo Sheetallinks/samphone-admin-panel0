@@ -41,23 +41,38 @@ export function SearchRepairTickets() {
       const lowercaseTerm = searchTerm.toLowerCase()
       filtered = filtered.filter((ticket: any) => {
         switch (searchType) {
-        case "name":
-          return ticket.customerName.toLowerCase().includes(lowercaseTerm)
-        case "contact":
-          return ticket.contact.toLowerCase().includes(lowercaseTerm)
-        case "imei":
-          return ticket.imeiNo.toLowerCase().includes(lowercaseTerm)
-        case "model":
-          return ticket.model.toLowerCase().includes(lowercaseTerm)
-        default:
-          return (
-            ticket.customerName.toLowerCase().includes(lowercaseTerm) ||
-            ticket.contact.toLowerCase().includes(lowercaseTerm) ||
-            ticket.imeiNo.toLowerCase().includes(lowercaseTerm) ||
-            ticket.model.toLowerCase().includes(lowercaseTerm)
-          )
-      }
-    })
+          case "name":
+            return ticket.customerName.toLowerCase().includes(lowercaseTerm)
+          case "contact":
+            return ticket.contact.toLowerCase().includes(lowercaseTerm)
+          case "imei":
+            return ticket.imeiNo.toLowerCase().includes(lowercaseTerm)
+          case "model":
+            return ticket.model.toLowerCase().includes(lowercaseTerm)
+          case "service":
+            return ticket.serviceName?.toLowerCase().includes(lowercaseTerm)
+          case "problem":
+            return ticket.problem?.toLowerCase().includes(lowercaseTerm)
+          case "condition":
+            return ticket.condition?.toLowerCase().includes(lowercaseTerm)
+          case "price":
+            return String(ticket.price).toLowerCase().includes(lowercaseTerm)
+          case "status":
+            return ticket.status?.toLowerCase().includes(lowercaseTerm)
+          default:
+            return (
+              ticket.customerName.toLowerCase().includes(lowercaseTerm) ||
+              ticket.contact.toLowerCase().includes(lowercaseTerm) ||
+              ticket.imeiNo.toLowerCase().includes(lowercaseTerm) ||
+              ticket.model.toLowerCase().includes(lowercaseTerm) ||
+              ticket.serviceName?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.problem?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.condition?.toLowerCase().includes(lowercaseTerm) ||
+              String(ticket.price).toLowerCase().includes(lowercaseTerm) ||
+              ticket.status?.toLowerCase().includes(lowercaseTerm)
+            )
+        }
+      })
     }
     if (statusFilter !== "all") {
       filtered = filtered.filter((ticket: any) => ticket.status === statusFilter)
@@ -93,12 +108,27 @@ export function SearchRepairTickets() {
             return ticket.imeiNo.toLowerCase().includes(lowercaseTerm)
           case "model":
             return ticket.model.toLowerCase().includes(lowercaseTerm)
+          case "service":
+            return ticket.serviceName?.toLowerCase().includes(lowercaseTerm)
+          case "problem":
+            return ticket.problem?.toLowerCase().includes(lowercaseTerm)
+          case "condition":
+            return ticket.condition?.toLowerCase().includes(lowercaseTerm)
+          case "price":
+            return String(ticket.price).toLowerCase().includes(lowercaseTerm)
+          case "status":
+            return ticket.status?.toLowerCase().includes(lowercaseTerm)
           default:
             return (
               ticket.customerName.toLowerCase().includes(lowercaseTerm) ||
               ticket.contact.toLowerCase().includes(lowercaseTerm) ||
               ticket.imeiNo.toLowerCase().includes(lowercaseTerm) ||
-              ticket.model.toLowerCase().includes(lowercaseTerm)
+              ticket.model.toLowerCase().includes(lowercaseTerm) ||
+              ticket.serviceName?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.problem?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.condition?.toLowerCase().includes(lowercaseTerm) ||
+              String(ticket.price).toLowerCase().includes(lowercaseTerm) ||
+              ticket.status?.toLowerCase().includes(lowercaseTerm)
             )
         }
       })
@@ -117,6 +147,7 @@ export function SearchRepairTickets() {
       imeiNo: ticket.imeiNo,
       model: ticket.model,
       problem: ticket.problem,
+      condition: ticket.condition,
       price: ticket.price,
       serviceName: ticket.serviceName,
       status: ticket.status,
@@ -154,12 +185,27 @@ export function SearchRepairTickets() {
             return ticket.imeiNo.toLowerCase().includes(lowercaseTerm)
           case "model":
             return ticket.model.toLowerCase().includes(lowercaseTerm)
+          case "service":
+            return ticket.serviceName?.toLowerCase().includes(lowercaseTerm)
+          case "problem":
+            return ticket.problem?.toLowerCase().includes(lowercaseTerm)
+          case "condition":
+            return ticket.condition?.toLowerCase().includes(lowercaseTerm)
+          case "price":
+            return String(ticket.price).toLowerCase().includes(lowercaseTerm)
+          case "status":
+            return ticket.status?.toLowerCase().includes(lowercaseTerm)
           default:
             return (
               ticket.customerName.toLowerCase().includes(lowercaseTerm) ||
               ticket.contact.toLowerCase().includes(lowercaseTerm) ||
               ticket.imeiNo.toLowerCase().includes(lowercaseTerm) ||
-              ticket.model.toLowerCase().includes(lowercaseTerm)
+              ticket.model.toLowerCase().includes(lowercaseTerm) ||
+              ticket.serviceName?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.problem?.toLowerCase().includes(lowercaseTerm) ||
+              ticket.condition?.toLowerCase().includes(lowercaseTerm) ||
+              String(ticket.price).toLowerCase().includes(lowercaseTerm) ||
+              ticket.status?.toLowerCase().includes(lowercaseTerm)
             )
         }
       })
@@ -254,6 +300,11 @@ export function SearchRepairTickets() {
                   <SelectItem value="contact">Phone Number</SelectItem>
                   <SelectItem value="imei">IMEI Number</SelectItem>
                   <SelectItem value="model">Model</SelectItem>
+                  <SelectItem value="service">Service Name</SelectItem>
+                  <SelectItem value="problem">Problem</SelectItem>
+                  <SelectItem value="condition">Mobile Condition</SelectItem>
+                  <SelectItem value="price">Price</SelectItem>
+                  <SelectItem value="status">Status</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -268,7 +319,7 @@ export function SearchRepairTickets() {
                   <SelectItem value="pending">Pending</SelectItem>
                   <SelectItem value="in_progress">In Progress</SelectItem>
                   <SelectItem value="completed">Completed</SelectItem>
-                  <SelectItem value="delivered">Delivered</SelectItem>
+                  <SelectItem value="delivered">Out</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -342,11 +393,21 @@ export function SearchRepairTickets() {
                           <span className="font-medium">{ticket.serviceName}</span>
                         </div>
                       </div>
-                      <div className="mt-4 p-3 bg-slate-50 rounded-lg">
-                        <p className="text-sm">
-                          <span className="text-muted-foreground font-medium">Problem:</span>
-                          <span className="ml-2">{ticket.problem}</span>
-                        </p>
+                      <div className="mt-4 space-y-2">
+                        <div className="p-3 bg-slate-50 rounded-lg">
+                          <p className="text-sm">
+                            <span className="text-muted-foreground font-medium">Technician Notes:</span>
+                            <span className="ml-2">{ticket.problem}</span>
+                          </p>
+                        </div>
+                        {ticket.condition && (
+                          <div className="p-3 bg-slate-50 rounded-lg">
+                            <p className="text-sm">
+                              <span className="text-muted-foreground font-medium">Mobile Condition (On Arrival):</span>
+                              <span className="ml-2">{ticket.condition}</span>
+                            </p>
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="text-right ml-6">
@@ -392,7 +453,7 @@ export function SearchRepairTickets() {
                             <SelectItem value="delivered">
                               <div className="flex items-center gap-2">
                                 <span className="w-2 h-2 rounded-full bg-gray-500"></span>
-                                Delivered
+                                Out
                               </div>
                             </SelectItem>
                           </SelectContent>
@@ -540,13 +601,23 @@ export function SearchRepairTickets() {
                     <SelectItem value="pending">Pending</SelectItem>
                     <SelectItem value="in_progress">In Progress</SelectItem>
                     <SelectItem value="completed">Completed</SelectItem>
-                    <SelectItem value="delivered">Delivered</SelectItem>
+                    <SelectItem value="delivered">Out</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="edit-problem" className="font-medium">Problem *</Label>
+              <Label htmlFor="edit-condition" className="font-medium">Mobile Condition (On Arrival)</Label>
+              <Textarea
+                id="edit-condition"
+                placeholder="e.g. Cracked screen, heavy scratches, water damage signs..."
+                value={editFormData.condition || ""}
+                onChange={(e) => setEditFormData({ ...editFormData, condition: e.target.value })}
+                className="bg-white min-h-[80px]"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-problem" className="font-medium">Technician Notes *</Label>
               <Textarea
                 id="edit-problem"
                 placeholder="Describe the problem..."

@@ -35,7 +35,7 @@ export function RepairTicketList() {
             <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
-            Recent Repair Devices
+            Recent Devices Information
           </CardTitle>
       </CardHeader>
       <CardContent className="p-6">
@@ -65,9 +65,15 @@ export function RepairTicketList() {
                       </Badge>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      <span className="font-medium">{ticket.model}</span> • {ticket.problem.substring(0, 50)}
-                      {ticket.problem.length > 50 ? "..." : ""}
+                      <span className="font-medium">{ticket.model}</span> • {ticket.problem?.substring(0, 50)}
+                      {ticket.problem && ticket.problem.length > 50 ? "..." : ""}
                     </p>
+                    {ticket.condition && (
+                      <p className="text-xs text-muted-foreground mt-1">
+                        <span className="font-medium">Condition:</span>{" "}
+                        <span>{ticket.condition.substring(0, 60)}{ticket.condition.length > 60 ? "..." : ""}</span>
+                      </p>
+                    )}
                     <p className="text-xs text-muted-foreground mt-1 flex items-center gap-3">
                       <span>IMEI: {ticket.imeiNo}</span>
                       <span>•</span>

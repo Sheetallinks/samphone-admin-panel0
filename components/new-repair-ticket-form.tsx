@@ -17,17 +17,37 @@ export function NewRepairTicketForm() {
     contact: "",
     imeiNo: "",
     model: "",
+    condition: "",
     problem: "",
     price: "",
-    serviceName: "",
   })
+  const [selectedServices, setSelectedServices] = useState<string[]>([])
+
+  const toggleService = (service: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(service) ? prev.filter((s) => s !== service) : [...prev, service]
+    )
+  }
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
 
+    // Validate IMEI: must be exactly 15 digits
+    const imeiRegex = /^\d{15}$/
+    if (!imeiRegex.test(formData.imeiNo)) {
+      alert("IMEI Number must be exactly 15 digits.")
+      return
+    }
+
+    if (selectedServices.length === 0) {
+      alert("Please select at least one service.")
+      return
+    }
+
     const newTicket = {
       id: Date.now().toString(),
       ...formData,
+      serviceName: selectedServices.join(", "),
       price: Number.parseFloat(formData.price),
       status: "pending",
       createdAt: new Date().toISOString(),
@@ -96,6 +116,8 @@ export function NewRepairTicketForm() {
                 onChange={handleChange}
                 required
                 className="bg-white"
+                maxLength={15}
+                inputMode="numeric"
               />
             </div>
 
@@ -113,16 +135,34 @@ export function NewRepairTicketForm() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="serviceName">Service Name *</Label>
-              <Input
-                id="serviceName"
-                name="serviceName"
-                placeholder="Screen Replacement"
-                value={formData.serviceName}
-                onChange={handleChange}
-                required
-                className="bg-white"
-              />
+              <Label htmlFor="serviceName">Service Name(s) *</Label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white rounded-md border p-3">
+                {[
+                  "LCD Repair",
+                  "Phone dead",
+                  "Restarting problem",
+                  "Software problem",
+                  "Camera",
+                  "Back Panel",
+                  "Mobile Body Replacement",
+                  "Network Issue",
+                  "Battery Replacement",
+                  "Charging Port & Power issue",
+                  "Software & Os troubleshooting",
+                  "Speaker repair",
+                  "Water Damage Treatment",
+                ].map((service) => (
+                  <label key={service} className="flex items-center gap-2 text-sm">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4"
+                      checked={selectedServices.includes(service)}
+                      onChange={() => toggleService(service)}
+                    />
+                    <span>{service}</span>
+                  </label>
+                ))}
+              </div>
             </div>
 
             <div className="space-y-2">
@@ -142,7 +182,7 @@ export function NewRepairTicketForm() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="problem">Problem Description *</Label>
+            <Label htmlFor="problem">Technician Notes *</Label>
             <Textarea
               id="problem"
               name="problem"
@@ -151,6 +191,19 @@ export function NewRepairTicketForm() {
               onChange={handleChange}
               rows={4}
               required
+              className="bg-white"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="condition">Mobile Condition (On Arrival)</Label>
+            <Textarea
+              id="condition"
+              name="condition"
+              placeholder="e.g. Cracked screen, heavy scratches, water damage signs..."
+              value={formData.condition}
+              onChange={handleChange}
+              rows={3}
               className="bg-white"
             />
           </div>
